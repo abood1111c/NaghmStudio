@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "product": "Naghm Studio",
+  "execution_policy": "Local inference only on the z.ai-hosted project server. Exactly the three declared core engines are installed; no z.ai engine/API or optional separator engine is used.",
+  "engines": [
+    {
+      "id": "ace-step-1.5",
+      "role": "primary-music-generation-and-editing",
+      "status": "integrated",
+      "source": "https://github.com/ACE-Music/ACE-Step-1.5",
+      "license": "MIT on the official Hugging Face model card; an upstream issue requesting clarification of weight/output scope and commercial use remained open at the time of this audit. Review with the rights holder before paid deployment.",
+      "runtime": "Python 3.11",
+      "tasks": [
+        "text2music",
+        "cover",
+        "repaint"
+      ],
+      "documented_duration_seconds": {
+        "min": 10,
+        "max": 600
+      },
+      "arabic_vocal_language_code": "ar",
+      "notes": "Arabic language code support does not guarantee Khaleeji dialect fidelity, correct maqam performance, or native-speaker pronunciation. The local API edits source audio; the worker validates local source paths and cleans temporary files after the job.",
+      "optional_tasks": {
+        "complete": "Requires the XL-Base checkpoint. Default XL-SFT is not marked as supporting Complete."
+      },
+      "license_status": "review-required-for-commercial-service",
+      "gpu_requirements": {
+        "training_gate": "At least 16 GiB visible VRAM; 20 GiB or more recommended by this deployment profile. This is a training gate, not a guarantee that all training configurations fit.",
+        "inference": "Must be evaluated against the exact checkpoint, precision, offload mode, duration and concurrency on the target host; no universal minimum is asserted by this catalog."
+      },
+      "commercial_use_note": "Model card is tagged MIT; upstream license-scope discussion remains open. Obtain written clarification before paid service."
+    },
+    {
+      "id": "heartmula-oss-3b",
+      "role": "secondary-multilingual-music-generation",
+      "status": "integrated",
+      "source": "https://github.com/HeartMuLa/heartlib",
+      "license": "Apache-2.0 (check each checkpoint card at deployment time)",
+      "runtime": "Python 3.10 with CUDA-enabled PyTorch",
+      "checkpoint": "HeartMuLa/HeartMuLa-oss-3B-happy-new-year",
+      "codec_checkpoint": "HeartMuLa/HeartCodec-oss-20260123",
+      "integrated_duration_limit_seconds": 240,
+      "notes": "The application caps this adapter at four minutes pending local acceptance tests. A multilingual model description is not evidence of Gulf Arabic pronunciation quality."
+    },
+    {
+      "id": "audio-separator-bs-roformer",
+      "role": "neural-vocal-and-accompaniment-separation",
+      "status": "integrated",
+      "source": "https://github.com/nomadkaraoke/python-audio-separator",
+      "license": "MIT software; verify the selected model checkpoint license separately",
+      "profile": "two_stem",
+      "model": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+      "outputs": [
+        "vocals",
+        "instrumental"
+      ],
+      "notes": "Two-stem vocal/accompaniment separation, not individual instrument extraction. The referenced checkpoint card declares MIT; review the underlying training-data provenance and exact distribution terms before commercial deployment."
+    }
+  ],
+  "deliberately_excluded": [
+    {
+      "id": "yue2",
+      "reason": "The referenced model weights carry CC BY-NC 4.0; not included in the default production installer without an appropriate commercial license."
+    },
+    {
+      "id": "mulacover",
+      "reason": "The released model weights and model output conditions are non-commercial unless separate written commercial permission is obtained."
+    },
+    {
+      "id": "diffrhythm",
+      "reason": "Not currently wired into the production worker adapter; language coverage and real local integration need validation before it is exposed as an engine option."
+    },
+    {
+      "id": "demucs",
+      "reason": "Excluded from this release by the product scope: only the three existing core engines are installed. No Demucs runtime or weights are added."
+    }
+  ]
+}
