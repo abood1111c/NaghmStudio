@@ -1,0 +1,3 @@
+filename,transcript,caption,language,dialect,contains_voice,speaker_consent,rights_holder_permission,license_reference,training_permission,instruments,rhythm,maqam,bpm,keyscale,timesignature
+song-001.wav,"Accurate verbatim lyrics here","Traditional Khaleeji samri performance with clear male lead vocal, oud, mirwas, warm bass and live percussion","ar","Khaleeji Najdi",yes,yes,yes,"https://example.com/license-or-written-permission",yes,"oud; mirwas; qanun","samri","Hijaz",100,"D minor","4/4"
+track-002.wav,"","Instrumental Arabic orchestral passage with oud, qanun and ney","ar","instrumental",no,not_applicable,yes,"https://example.com/license-or-written-permission",yes,"oud; qanun; ney","sama'i","Bayati",92,"G minor","10/8"

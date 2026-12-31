@@ -1,0 +1,20 @@
+NAGHM STUDIO — Z.AI QUICK START
+
+1. Use a persistent Linux GPU workspace in z.ai with NVIDIA CUDA, at least 16 GB of visible VRAM (20 GB+ recommended), Node.js 22.12.x, npm 10.8+, Python 3.11 and 3.10, uv, Git, FFmpeg, and PostgreSQL.
+2. Extract the project ZIP in the workspace and open its project directory in a terminal.
+3. Create the environment file:  cp .env.example .env
+   Edit .env and set your PostgreSQL connection, Firebase credentials, a random NAGHM_INTERNAL_TOKEN (32+ characters), a separate STREAM_SIGNING_SECRET (32+ characters), and NAGHM_TRAINING_ADMIN_EMAILS for the verified operator account. Keep ACE-Step and worker URLs on localhost.
+4. Install the project and its pinned local engines:  bash scripts/zai-install-core.sh
+   This installs only the project's three declared engines: ACE-Step 1.5, HeartMuLa OSS 3B, and BS-RoFormer. It does not install a z.ai model engine or call a hosted music-generation API.
+5. Start the local services in a dedicated terminal:  bash scripts/start-local-services.sh
+   Keep this terminal running. The launcher checks the configured model checkpoints and CUDA before exposing the web app.
+6. In a second terminal, run:  bash scripts/check-local-readiness.sh
+   Then run the source verification suite:  npm run verify
+7. Open the web app at the configured PORT (default http://127.0.0.1:3000), sign in, and generate a short test song. Check the My Songs page and listen to the produced audio.
+8. To test trained adapters, sign in with the verified operator account, open Model Training, import a rights-cleared dataset ZIP, run preprocessing, and complete an ACE-Step LoRA training run. On success, return to Studio: the training dataset name should appear in the Trained Music Style selector. Choose it and generate a short test. The worker must confirm the adapter is loaded and enabled before generation is accepted.
+
+IMPORTANT
+- Model checkpoints are downloaded during installation and are not included in the source ZIP. Persistent disk space and GPU resources are required.
+- Do not expose ports 8001 (ACE-Step) or 8100 (music worker) publicly; the Express API is the authenticated entry point.
+- Keep LoRA inference non-quantized, use an adapter trained against the same ACE-Step base-model variant configured in .env, and provide audio data only when you have documented training rights and required consent.
+- A successful source-level test suite does not replace a real GPU generation, adapter activation, and audio listening test on the z.ai workspace.

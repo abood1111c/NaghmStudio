@@ -1,0 +1,57 @@
+{
+  "name": "naghm-studio-local-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "NODE_ENV=production tsx server.ts",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "db:migrate": "bash scripts/migrate-db.sh",
+    "typecheck": "tsc --noEmit",
+    "check:localization": "node scripts/check-localization.mjs",
+    "test:worker": "python3.11 -m pytest -q services/music-worker/tests",
+    "check:source": "bash scripts/verify-source.sh",
+    "verify": "npm run typecheck && npm run check:localization && npm run check:security && npm run test:worker",
+    "check:security": "node scripts/check-server-security.mjs",
+    "setup": "bash scripts/setup-and-run.sh",
+    "check:firebase": "node scripts/check-firebase.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "dotenv": "18.0.10",
+    "drizzle-orm": "0.45.4",
+    "express": "4.22.3",
+    "firebase": "12.19.0",
+    "firebase-admin": "14.7.0",
+    "lucide-react": "1.97.0",
+    "multer": "2.5.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.25",
+    "@types/multer": "2.3.0",
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "@vitejs/plugin-react": "6.4.0"
+  },
+  "engines": {
+    "node": ">=22.12.0 <23",
+    "npm": ">=10.8.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.0"
+  }
+}

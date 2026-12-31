@@ -1,0 +1,11 @@
+{
+  "name": "Naghm Studio \u2014 Local AI Music Production",
+  "description": "Self-hosted AI music generation, private audio library, daily user quota and neural stem separation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "LOCAL_AI_MUSIC_GENERATION",
+    "NEURAL_STEM_SEPARATION",
+    "PRIVATE_AUDIO_LIBRARY",
+    "POSTGRESQL_DAILY_QUOTA"
+  ]
+}
